@@ -40,20 +40,27 @@ Die Optimierung des Netzes erfolgte in drei aufeinanderfolgenden Schritten.
 Dabei wurden hauptsächlich mehrfach bestimmte und stark überbestimmte Visuren
 entfernt. Insgesamt konnten 28 Visuren eliminiert werden, wodurch sich die
 Anzahl der Lagebeobachtungen von 353 auf 297 und jene der Höhenbeobachtungen
-von 177 auf 150 reduzierte. Die mittlere Lagegenauigkeit verschlechterte
+von 177 auf 150 reduzierte.  \todo{Absatz gekürzt, weggelassen: Die mittlere Lagegenauigkeit verschlechterte
 sich dabei lediglich von 1.7 mm auf 1.9 mm und die mittlere Höhengenauigkeit
 von 2.1 mm auf 2.2 mm. Die Anzahl der unkontrollierten Beobachtungen blieb
 unverändert, und die normierten Verbesserungen lagen weiterhin innerhalb des
-festgelegten Grenzwerts. \bigskip
+festgelegten Grenzwerts.} \bigskip 
 
 Die Resultate zeigen, dass das Überwachungsnetz durch das gezielte Entfernen
 redundanter Visuren vereinfacht werden kann, ohne die Genauigkeit und
 Zuverlässigkeit gegenüber dem Ausgangsnetz wesentlich zu verschlechtern.
-Allerdings bestehen insbesondere im Gebiet Brunni weiterhin Schwächen
+Allerdings bestehen in Teilgebieten des Netzes weiterhin Schwächen
 hinsichtlich der Zuverlässigkeit. Zudem werden die geforderten
 Lagegenauigkeiten bei einzelnen Punkten bereits im Ausgangsnetz nicht
 vollständig erreicht. Mit der dritten Optimierungsstufe wurde deshalb eine
 sinnvolle Grenze der Beobachtungsreduktion erreicht. Die Ergebnisse bilden
 eine Grundlage für die zukünftige Messplanung und zeigen, welche Visuren
-ohne wesentliche Beeinträchtigung der Netzqualität weggelassen werden können.
+ohne wesentliche Beeinträchtigung der Netzqualität weggelassen werden können. \bigskip
+
+Ergänzend wurde in Kapitel~\ref{sec:Automatisches Monitoring} am Campus Muttenz ein automatisches Monitoringsystem 
+selbst programmiert und in Betrieb genommen. Die Messkette aus der Totalstation 
+Leica MS60, einem Raspberry Pi, einer InfluxDB-Cloud-Datenbank und einer Statusmeldung 
+per E-Mail erfasste die Punkte rund einen Tag lang selbständig und 
+ohne Datenlücken. Die Zeitreihenanalyse zeigt eine kontinuierliche Datenerfassung ohne Lücken.
+Die Messkette hat damit ihre Funktionsfähigkeit im realen Einsatz nachgewiesen.
 

@@ -30,8 +30,12 @@ vorhandenen Messungen durchgeführt. Ob ein Netz, das von Beginn an mit weniger 
 Resultate liefert, kann erst mit einer neuen Messkampagne überprüft werden. Die Auswahl der Visuren erfolgte zudem
 schrittweise und nach eigenem Ermessen. Eine andere Reihenfolge oder Kombination hätte zu einem anderen, möglicherweise
 ebenso guten Netz führen können. Schliesslich beruht die Beurteilung auf dem gewählten stochastischen Modell. Würden
-die a-priori-Genauigkeiten an die empirischen Werte angepasst, würden sich auch die lokalen Zuverlässigkeiten und
-die Koordinatengenauigkeiten verändern, und damit möglicherweise auch die Auswahl der entbehrlichen Visuren. \todo{unsicher ob letzter satz so stimmt?}
+die a-priori-Genauigkeiten an die empirischen Werte angepasst, hinge die Wirkung davon ab, wie angepasst wird: Würden
+alle a-priori-Genauigkeiten mit demselben Faktor skaliert, blieben die lokalen Zuverlässigkeiten unverändert, da sie
+nur vom Verhältnis der Gewichte abhängen. Würde das Modell hingegen gruppenweise angepasst (z.\,B. MS60-Distanzen
+genauer, GNSS-Beobachtungen ungenauer), verschöben sich die Gewichte zwischen den Gruppen.  Damit würden sich auch
+die lokalen Zuverlässigkeiten und die Koordinatengenauigkeiten verändern, und damit möglicherweise auch die
+Auswahl der entbehrlichen Visuren.
 \bigskip
 
 Für zukünftige Messkampagnen wird empfohlen, die in der Auswertung aufgeführten Visuren wegzulassen und die

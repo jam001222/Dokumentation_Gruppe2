@@ -266,7 +266,7 @@ der vorhandenen Festpunktkoordinaten unter Berücksichtigung ihrer Unsicherheite
 sie eine Grundlage für die Beurteilung der Netzqualität und für die weiteren Untersuchungen
 zur Optimierung der Netzkonfiguration.
 
-\subsection{gezwängter Ausgleich}
+\subsection{Gezwängter Ausgleich}
 \label{sec:gezwängter ausgleich}
 
 Im Anschluss an die weiche Netzlagerung wurde eine gezwängte Ausgleichung durchgeführt.
@@ -477,8 +477,11 @@ beschreibt, wie stark sich ein gerade noch nicht aufdeckbarer Fehler auf die Koo
 Netzpunkte auswirkt. Sie wird in LTOP für alle variablen Punkte als Zuverlässigkeitsrechteck
 ausgegeben, wobei der Wert NA die Auswirkung in der Lage angibt. Als Beurteilungskriterium wird NA
 mit dem Dreifachen der Standardabweichung $a$ des jeweiligen Punktes verglichen
-(Kriterium $NA \le 3\cdot a$). Der Vergleich wurde für Variante 2 durchgeführt, die für die
-weiteren Untersuchungen verwendet wird. Die Ergebnisse sind im \anhangref{na3a}, Tabelle~\ref{tab:vergleich-na-3a} aufgeführt. \bigskip
+(Kriterium $NA \le 3\cdot a$). Der Grenzwert für NA ist somit für jeden Punkt verschieden.
+Fest vorgegeben ist die Lagegenauigkeit $a$, die gemäss Anforderung höchstens 2.5~mm betragen darf
+(\anhangref{Tech.Ber.Schw.2026}, Kapitel~1.2); daraus ergibt sich für NA ein Wert von höchstens 7.5~mm. Der Vergleich
+wurde für Variante 2 durchgeführt, die für die weiteren Untersuchungen verwendet wird.
+Die Ergebnisse sind im \anhangref{na3a}, Tabelle~\ref{tab:vergleich-na-3a} aufgeführt. \bigskip
 
 Von den 62 im \anhangref{na3a}, Tabelle~\ref{tab:vergleich-na-3a} aufgeführten Punkten ist bei 53 Punkten die äussere
 Zuverlässigkeit in der Lage bestimmbar. Bei den übrigen neun Punkten besteht in der Lage keine
@@ -491,8 +494,8 @@ Die Mehrheit der Punkte liegt somit im Grenzbereich. Der grösste NA-Wert in die
 betrifft den Punkt 7022, der nach der Eliminierung der Beobachtungen von Station 2000 weniger stark
 kontrolliert wird. \bigskip
 
-Deutlich schlechter ist die Zuverlässigkeit im Gebiet Brunni. Neun Punkte erfüllen das Kriterium
-nicht (NA von 14.8 bis 23.4~mm).
+Deutlich schlechter ist die Zuverlässigkeit im Gebiet Brunni. Neun Punkte erfüllen das Kriterium nicht
+(NA von 14.8 bis 23.4~mm): fünf im Gebiet Brunni und vier am Ende des Polygonzugs im Gebiet Ägerdi.
 Bei der Präanalyse wurden im Gebiet Brunni viele gegenseitige Messungen ausgeschlossen. Zudem ist
 die langstatische GNSS-Messung auf Punkt 6011 unbrauchbar und konnte nicht verwendet werden. Die
 Punkte sind dadurch nur schwach überbestimmt, und die Beobachtungsauswahl wirkt sich unmittelbar
@@ -505,9 +508,7 @@ damit die berechnete Zuverlässigkeit verringert. Würden die Einzelmessungen ve
 Zuverlässigkeit höher aus und würde die Situation in der Praxis besser abbilden. Die
 ausgewiesenen NA-Werte sind daher eher als pessimistisch zu betrachten.
 
-\todo{steht im text wie gross NA sein soll?}
-
-\subsection{gezwängter Ausgleich optimiert}
+\subsection{Gezwängter Ausgleich optimiert}
 
 Ziel dieser Auswertung ist die Netzoptimierung. Diese erfolgt durch das systematische Entfernen von Beobachtungen. 
 Eine Beobachtung kann nur dann entfernt werden, wenn die Genauigkeit sowie die Zuverlässigkeit im gesamten Netz 
@@ -521,6 +522,7 @@ weiterhin den Anforderungen in der Tabelle~\ref{tab:anforderungen_optimierung} d
         \midrule
         Zuverlässigkeit & Lokale Zuverlässigkeit $z_i$                              & 25 -- 60\,\%  & 25 -- 60\,\% \\
                         & Normierte Verbesserung $w_{i,\max}$                       & $< 3.5$       & $< 3.5$ \\
+                        & Äussere Zuverlässigkeit NA                                & $\le 3\cdot a$ & -- \\
         \midrule
         Genauigkeit     & Konfidenzellipse (empirisch)                              & $\le 2.5$\,mm  & $\le 3.5$\,mm \\
                         & Quotient empirisch/theoretisch (Beobachtungsgruppen)      & $\approx 1$   & $\approx 1$ \\
@@ -531,8 +533,12 @@ weiterhin den Anforderungen in der Tabelle~\ref{tab:anforderungen_optimierung} d
     \label{tab:anforderungen_optimierung}
 \end{table}
 
-\todo{NA in der Zuverlässigkeit noch einbringen und im Text erläutern}
 \bigskip
+Da das Kriterium $\mathrm{NA} \le 3\cdot a$ für die äussere Zuverlässigkeit bereits im Ausgangsnetz
+nur von 4 der 53 Punkte erfüllt wird (Kapitel~\ref{sec:zuverlaessigkeit}), wird es bei der Optimierung
+als Vergleichsgrösse verwendet: Die NA-Werte dürfen sich gegenüber Variante~2 der gezwängten Ausgleichung
+nicht wesentlich verschlechtern. \bigskip
+
 Die Genauigkeitsanforderungen wurden bereits im Feldkurs 2026 berechnet und werden für die Optimierung unverändert übernommen (siehe \anhangref{Tech.Ber.Schw.2026}, 260917 Technischer Bericht Schwanderbärgli).
 Da mit der Optimierung auch eine Vereinfachung des gesamten Netzes für allfällige zukünftige Messkampagnen angestrebt wird, 
 wurde festgelegt, dass Beobachtungen jeweils als ganze Visuren entfernt werden. So können diese bereits bei den Aufnahmen im 

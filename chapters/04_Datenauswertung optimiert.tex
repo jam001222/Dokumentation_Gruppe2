@@ -2,7 +2,17 @@
 \label{sec:auswertung netz schwanderbärgli optimiert v1.1}
 Im Anschluss an die Datenaufbereitung wurden die Messdaten der
 Feldkampagne 2026 mit dem Programm GeoSuite (swisstopo LTOP)
-ausgewertet. Die bereinigten Beobachtungen wurden im `.mes`-Dateiformat
+ausgewertet. Die Ausgleichung erfolgt als 2.5D-Ausgleichung,
+d. h. Lage und Höhe werden getrennt ausgeglichen. Dieses Vorgehen ist
+in der Schweizer Vermessungspraxis nach wie vor üblich und wird durch LTOP
+direkt unterstützt. Obwohl die Literaturrecherche in Kapitel \ref{sec:literaturrecherche 3D-Netze} die Vorteile
+einer strengen 3D-Ausgleichung aufzeigt, wurde für die vorliegende Arbeit
+bewusst daran festgehalten: Die bisherigen Epochen der Messreihe Schwanderbärgli
+wurden ebenfalls in 2.5D ausgewertet. Für einen aussagekräftigen Epochenvergleich
+ist es wichtig, dass die Auswertung nach derselben Methode erfolgt. Würde die
+Methode gewechselt, könnten Unterschiede zwischen den Epochen auch durch das
+geänderte Auswerteverfahren entstehen und nicht nur durch tatsächliche
+Bewegungen im Hang. Die bereinigten Beobachtungen wurden im `.mes`-Dateiformat
 und die Näherungskoordinaten der Netzpunkte im `.koo`-Dateiformat in
 LTOP eingelesen. Als Grundlage für die Näherungskoordinaten dienten
 die Koordinaten aus dem Jahr 2022. Für die im Rahmen der Feldkampagne
@@ -89,7 +99,7 @@ In der Tabelle \ref{tab:stochastisches-modell-robust} ist das stochastische Mode
         \toprule
         Parameter & Lage & Höhe \\
         \midrule
-        Richtungen & 2.0 cc & -- \\
+        Richtungen & 0.2 mgon & -- \\
         \addlinespace
         Zentrierung / IH zu SH & 1.0 mm & 1.0 mm \\
         \addlinespace
@@ -127,13 +137,20 @@ die GNSS-Koordinaten (E und N) und die GNSS-Höhe des Punktes 6011, die
 GNSS-Höhe des Punktes 6000 sowie die Höhendifferenzen von 7008 und 2000
 nach 7020. Die Verbesserungen der GNSS-Beobachtungen lagen mit 16.3 bis
 62.0~mm deutlich über den a-priori-Standardabweichungen von 5.0 beziehungsweise
-7.0~mm. Beim Punkt 6011 sind die grossen Abweichungen vermutlich auf die
-eingeschränkte Satellitensicht infolge der örtlichen Abschattung und die
-damit verbundene ungünstige Satellitengeometrie zurückzuführen. Die Ursache
-der grossen Abweichung der GNSS-Höhe des Punktes 6000 konnte hingegen nicht
+7.0~mm. Verbesserungen von bis zu 62~mm beim Punkt 6011 sind für eine
+langstatische GNSS-Messung sehr gross und lassen sich durch die eingeschränkte
+Satellitensicht allein kaum erklären. Möglich sind zusätzlich Mehrwegeffekte
+durch die umliegende Vegetation oder ein grober Fehler, etwa bei der Antennenhöhe.
+Da die GNSS-Messungen von einer anderen Gruppe ausgewertet wurden, konnte die Ursache
+im Rahmen dieser Arbeit nicht abschliessend geklärt werden. Die Ursache
+der grossen Abweichung der GNSS-Höhe des Punktes 6000 konnte ebenfalls nicht
 eindeutig geklärt werden. Die auffälligen Höhendifferenzen nach 7020 lassen
 sich vermutlich durch die mehrfachen Neuaufstellungen der Station am Punkt
-7020 während der Feldmessung erklären (siehe Abschnitt~\ref{sec:provisorischer abriss}). \bigskip
+7020 während der Feldmessung erklären (siehe Abschnitt~\ref{sec:provisorischer abriss}). 
+Bei jeder der mehrfachen Neuaufstellungen am Punkt 7020 musste die
+Instrumentenhöhe neu gemessen werden. Ein Fehler bei einer dieser Messungen
+wirkt sich direkt auf die Höhendifferenzen aus, kaum aber auf die Lage. Dies
+passt dazu, dass nur die Höhendifferenzen nach 7020 auffällig sind. \bigskip
 
 Nach dem Ausschluss dieser Beobachtungen lagen weiterhin drei normierte
 Verbesserungen über dem Grenzwert von 3.5 (Tabelle \ref{tab:wi-werte-robuste-netzlagerung}).
@@ -155,8 +172,10 @@ Verbesserungen über dem Grenzwert von 3.5 (Tabelle \ref{tab:wi-werte-robuste-ne
     \label{tab:wi-werte-robuste-netzlagerung}
 \end{table}
 
-Diese Beobachtungen wurden robust abgewichtet. Die Distanz von Station 2000
-nach Punkt 7022 weist den grössten Wert auf ($w_i = 4.2$). Von Station 2000 stammen
+Diese Beobachtungen wurden robust abgewichtet. LTOP reduziert dabei iterativ das Gewicht
+jener Beobachtungen, deren normierte Verbesserung den Koeffizienten von 2.5 überschreitet.
+Sie beeinflussen das Ergebnis dadurch kaum noch, werden aber nicht eliminiert. Die Distanz
+von Station 2000 nach Punkt 7022 weist den grössten Wert auf ($w_i = 4.2$). Von Station 2000 stammen
 zudem weitere erhöhte Werte (Höhendifferenz nach 7022: $-3.4$, Richtungen
 nach 710 und 610: $-3.0$ bzw. $-2.8$), was auf eine Auffälligkeit
 der Station 2000 hindeutet. 
@@ -181,7 +200,7 @@ Lage sowie die Punkte 7000, 7004, 7015, EX9500 und 9000 in der Höhe als Festpun
 Die a-priori-Standardabweichung der Festpunktkoordinaten wurde sowohl in der Lage als auch in
 der Höhe auf 5.0~mm festgelegt. Die übrigen Standardabweichungen wurden gegenüber der robusten
 Netzlagerung weitgehend beibehalten. Zusätzlich wurde die Standardabweichung des
-Refraktionskoeffizienten von 0.060 auf 0.100 erhöht, weil steile Visuren mit grossen Höhenunterschiede gemessen worden sind. Die Ausgleichung erfolgte ohne robuste
+Refraktionskoeffizienten von 0.060 auf 0.100 erhöht, weil steile Visuren mit grossen Höhenunterschieden gemessen worden sind. Die Ausgleichung erfolgte ohne robuste
 Abgewichtung der Beobachtungen. Das verwendete stochastische Modell ist in Tabelle \ref{tab:stochastisches-modell-weich} zusammengefasst.
 
 \begin{table}[H]
@@ -190,7 +209,7 @@ Abgewichtung der Beobachtungen. Das verwendete stochastische Modell ist in Tabel
         \toprule
         Parameter & Lage & Höhe \\
         \midrule
-        Richtungen & 2.0 cc & - \\
+        Richtungen & 0.2 mgon & - \\
         \addlinespace
         Zentrierung / IH zu SH & 1.0 mm & 1.0 mm \\
         \addlinespace
@@ -227,7 +246,7 @@ Im Vergleich zur robusten Netzlagerung (6.2~mm beziehungsweise 8.5~mm) verschlec
 die maximale Lagegenauigkeit geringfügig, während sich die maximale Höhengenauigkeit verbesserte. \bigskip
 
 Die empirische Standardabweichung der Distanzen betrug 1.9~mm (Quotient 0.72), diejenige der
-Richtungen 1.5~cc (Quotient 0.69) und diejenige der Höhendifferenzen 0.3~mm (Quotient 0.99).
+Richtungen 0.15~mgon (Quotient 0.69) und diejenige der Höhendifferenzen 0.3~mm (Quotient 0.99).
 Die GNSS-Koordinaten wiesen mit 7.5~mm (Quotient 1.49) weiterhin eine grössere Streuung auf
 als a priori angenommen. Die GNSS-Höhen erreichten hingegen eine empirische Standardabweichung
 von 7.7~mm (Quotient 1.10) und stimmen damit deutlich besser mit dem stochastischen Modell
@@ -242,7 +261,7 @@ grossen Verbesserung von $-30.4$~mm eliminiert. Diese Beobachtung war bereits be
 Netzlagerung mit einem normierten Verbesserungswert von $w_i=-4.1$ auffällig und wurde dort robust
 abgewichtet. Die Verbesserung liegt deutlich über der a-priori-Standardabweichung der GNSS-Höhen
 von 7.0~mm. Insgesamt wurden bei der weichen Netzlagerung somit sieben Beobachtungen eliminiert.
-Nach dem Ausschluss dieser Berechnung lag weiterhin eine normierte Verbesserung genau beim Grenzwert von 3.5
+Nach dem Ausschluss dieser Beobachtungen lag weiterhin eine normierte Verbesserung genau beim Grenzwert von 3.5
 (siehe Tabelle \ref{tab:wi-werte-weiche-netzlagerung}).
 
 \begin{table}[H]
@@ -488,11 +507,15 @@ Zuverlässigkeit in der Lage bestimmbar. Bei den übrigen neun Punkten besteht i
 Überbestimmung, sodass NA nicht berechnet werden kann. Diese Punkte sind nicht kontrolliert, ein
 grober Fehler in ihrer Bestimmung würde nicht aufgedeckt werden. \bigskip
 
-Das Kriterium $NA \le 3\cdot a$ wird nur selten erreicht. Es wird von vier der 53 Punkte erfüllt.
-Weitere 40 Punkte verfehlen es knapp (Überschreitung bis rund 5~mm), davon 17 um höchstens 2~mm.
-Die Mehrheit der Punkte liegt somit im Grenzbereich. Der grösste NA-Wert in dieser Gruppe (9.8~mm)
-betrifft den Punkt 7022, der nach der Eliminierung der Beobachtungen von Station 2000 weniger stark
-kontrolliert wird. \bigskip
+Das Kriterium $NA \le 3\cdot a$ wird nur von vier der 53 Punkte erfüllt.
+Weitere 40 Punkte verfehlen es knapp mit einer Überschreitung von höchstens
+rund 5~mm, davon 17 Punkte um höchstens 2~mm. Diese Punkte erfüllen das
+Kriterium formal nicht. Da die Überschreitungen jedoch gering sind und die
+NA-Werte wegen der vorgängigen Satzmittelung eher pessimistisch ausfallen,
+wird ihre Zuverlässigkeit für die Überwachung als noch
+akzeptabel beurteilt. Der grösste NA-Wert in dieser Gruppe (9.8~mm) betrifft
+den Punkt 7022, der nach der Eliminierung der Beobachtungen von Station 2000
+weniger stark kontrolliert wird. \bigskip
 
 Deutlich schlechter ist die Zuverlässigkeit im Gebiet Brunni. Neun Punkte erfüllen das Kriterium nicht
 (NA von 14.8 bis 23.4~mm): fünf im Gebiet Brunni und vier am Ende des Polygonzugs im Gebiet Ägerdi.
@@ -671,12 +694,3 @@ bereits vor dem Entfernen eine lokale Zuverlässigkeit im Bereich der oberen Gre
 \label{sec:v3}
 \bigskip
 
-Tabelle~\ref{tab:kenngroessen_optimierung} fasst die Entwicklung der Kenngrössen über alle Versionen zusammen.
-Während die Anzahl der Beobachtungen mit hoher lokaler Zuverlässigkeit kontinuierlich abnimmt, bleibt die Anzahl
-der unkontrollierten Beobachtungen in allen Versionen unverändert. Durch die Optimierung sind somit keine neuen
-Schwachstellen im Netz entstanden. Die leichte Abnahme der Genauigkeit ist zu einem grossen Teil auf den Anstieg
-des mittleren Quotienten empirisch/theoretisch in der Lage zurückzuführen und nur zu einem geringen Teil auf die
-veränderte Netzgeometrie. Die Punkte TP510 und 6014 überschreiten die Genauigkeitsanforderung in der Lage bereits im
-Ausgangsnetz und sind daher nicht eine Folge der Optimierung. Mit den Punkten 6013 und 6060, welche in der dritten
-Version den Grenzwert erreichen, zeigt sich zudem, dass eine weitere Reduktion der Visuren nicht mehr sinnvoll wäre.
-\clearpage

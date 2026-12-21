@@ -59,7 +59,7 @@ Für das Schwanderbärgli selbst liegt mit der Station auf dem Gipfel des Brienz
 Das ist deutlich weniger als im Beispiel aus Brasilien. Liegt diese Abweichung in Visurrichtung, verfälscht sie den Zenitwinkel um denselben Betrag, was auf 1~km Horizontaldistanz bereits rund 2~cm Höhenfehler in der trigonometrischen Höhenübertragung ergibt.
 Da die Lotabweichung im Gebirge kleinräumig variiert und am Hang andere Werte annehmen kann als auf dem Gipfel, ist der Effekt für das Schwanderbärgli nicht von vornherein vernachlässigbar.
 Neben dem Geoidmodell CHGeo2004 (swisstopo, 2004) stellt swisstopo die gemessenen Lotabweichungen als Datensatz bereit (swisstopo, 2023). Die Werte für die Netzpunkte könnten so bestimmt und in einer 3D-Ausgleichung als Beobachtungen eingeführt werden.
-Banyai (2011) gewichtet solche Lotabweichungs-Beobachtungen mit einer Standardabweichung von $1^{\prime\prime}$. Moderne digitale Zenitkameras messen Lotabweichungen auf rund $0{,}1^{\prime\prime}$ genau (swisstopo, 2023). Für gemessene Werte ist $1^{\prime\prime}$ damit eine vorsichtige Annahme, für zwischen Messstationen interpolierte Werte im Gebirge dagegen eher realistisch. \bigskip
+Banyai (2011) gewichtet solche Lotabweichungs-Beobachtungen mit einer Standardabweichung von $1^{\prime\prime}$.\bigskip
 
 Die Krümmung des Zielstrahls verfälscht vor allem die Zenitwinkel und damit die trigonometrischen Höhen.
 Üblich ist ein Refraktionskoeffizient k (Standardwert 0,13), der bei langen Visuren auch als Unbekannte geschätzt werden kann.
@@ -69,7 +69,6 @@ In der vorliegenden Auswertung wurde der Refraktionskoeffizient ebenfalls mitges
 Bei den Höhen liefert GNSS ellipsoidische Höhen h, die Praxis braucht Gebrauchshöhen.
 Die Verbindung läuft über die Geoidundulation N mit $H = h - N$, in der Schweiz über das Geoidmodell CHGeo2004 (swisstopo, 2004).
 LTOP rechnet Lage und Höhe getrennt (2D+1D) und ist damit keine strenge 3D-Ausgleichung (swisstopo, o.~J.).
-Für die Kombination von GNSS- und terrestrischen Messungen empfiehlt Niemeier (2008, S.~247–249) hingegen die strenge gemeinsame Ausgleichung in einem räumlichen System.
 
 \subsection{Ausgleichung im Gauss-Markov-Modell}
 \label{sec:Ausgleichung im Gauss-Markov-Modell}

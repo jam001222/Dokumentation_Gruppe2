@@ -3,7 +3,7 @@
 Im Anschluss an die Datenaufbereitung wurden die Messdaten der
 Feldkampagne 2026 mit dem Programm GeoSuite (swisstopo LTOP)
 ausgewertet. Die Ausgleichung erfolgt als 2.5D-Ausgleichung,
-d. h. Lage und Höhe werden getrennt ausgeglichen. Dieses Vorgehen ist
+d.~h. Lage und Höhe werden getrennt ausgeglichen. Dieses Vorgehen ist
 in der Schweizer Vermessungspraxis nach wie vor üblich und wird durch LTOP
 direkt unterstützt. Obwohl die Literaturrecherche in Kapitel \ref{sec:literaturrecherche 3D-Netze} die Vorteile
 einer strengen 3D-Ausgleichung aufzeigt, wurde für die vorliegende Arbeit
@@ -127,7 +127,7 @@ kein $\chi^2$-Test berechnet. Die Quotienten nahe 1 zeigen jedoch, dass das
 stochastische Modell gut zu den Beobachtungen passt. Die maximal
 schlechteste Koordinatengenauigkeit betrug 6.2~mm in der Lage und 8.5~mm in
 der Höhe. Die empirische Standardabweichung der Distanzen lag bei 1.9~mm
-(Quotient 0.70), diejenige der Richtungen bei 1.7~cc (Quotient 0.83)  und
+(Quotient 0.70), diejenige der Richtungen bei 0.17~mgon (Quotient 0.83)  und
 diejenige der Höhendifferenzen bei 0.3~mm (Quotient 1.09). Die
 GNSS-Koordinaten (7.6~mm, Quotient 1.51) und GNSS-Höhen (10.4~mm,
 Quotient 1.49) streuen stärker als a priori angenommen. \bigskip
@@ -223,7 +223,7 @@ Abgewichtung der Beobachtungen. Das verwendete stochastische Modell ist in Tabel
         \addlinespace
         Distanzen (MED) - b & 1.5 mm/km & - \\
         \addlinespace
-        Höhenwinkel & - & 2.0 cc \\
+        Höhenwinkel & - & 0.20 mgon \\
         \addlinespace
         Nivellement (1 km) & - & 0.3 mm \\
         \bottomrule
@@ -358,9 +358,9 @@ Tabelle \ref{tab:stochastisches-modell-instrumente} aufgeführt. Die übrigen Pa
         \toprule
         Parameter & TS60 & MS60 & SX12 \\
         \midrule
-        Richtungen [cc] & 1.5 & 3.0 & 3.0 \\
+        Richtungen [mgon] & 0.15 & 0.30 & 0.30 \\
         \addlinespace
-        Azimutgruppen [cc] & 1.5 & 3.0 & 3.0 \\
+        Azimutgruppen [mgon] & 0.15 & 0.30 & 0.30 \\
         \addlinespace
         Distanzen (MED) - a [mm] & 0.6 & 1.0 & 1.0 \\
         \addlinespace
@@ -460,9 +460,9 @@ Die Ergebnisse der Auswertung nach Beobachtungsgruppen sind in Tabelle \ref{tab:
         Distanzen MS60 [mm]  & 2.7 & & 83  & 1.8 & 0.67 & 82  & 1.3 & 0.50 \\
         Distanzen SX12 [mm]  & 2.7 & & 8   & 3.1 & 1.17 & 8   & 3.2 & 1.17 \\
         \addlinespace
-        Richtungen TS60 [cc] & 1.6 & & 74  & 1.3 & 0.78 & 74  & 1.3 & 0.80 \\
-        Richtungen MS60 [cc] & 3.1 & & 84  & 2.3 & 0.75 & 83  & 2.3 & 0.75 \\
-        Richtungen SX12 [cc] & 3.1 & & 8   & 0.8 & 0.27 & 8   & 0.7 & 0.24 \\
+        Richtungen TS60 [mgon] & 0.16 & & 74  & 0.13 & 0.78 & 74  & 0.13 & 0.80 \\
+        Richtungen MS60 [mgon] & 0.31 & & 84  & 0.23 & 0.75 & 83  & 0.23 & 0.75 \\
+        Richtungen SX12 [mgon] & 0.31 & & 8   & 0.08 & 0.27 & 8   & 0.07 & 0.24 \\
         \addlinespace
         Höhendifferenzen [mm] & 0.3 & & 172 & 0.3 & 1.08 & 171 & 0.3 & 1.05 \\
         GNSS-Koordinaten [mm] & 5.0 & & 26  & 7.1 & 1.43 & 26  & 7.1 & 1.42 \\

@@ -122,19 +122,20 @@ Da alle genannten Masse nur von der Netzkonfiguration und den angenommenen Genau
 \subsection{Fazit zur Machbarkeit von 3D-Netzen}
 \label{sec:Fazit zur Literaturrecherche}
 
-Die Literaturrecherche zeigt, dass die theoretischen Grundlagen von 3D-Netzen gut dokumentiert sind. 
-Das Lehrbuch von Niemeier (2008) deckt Modellbildung, Datumsfestlegung, Qualitätsbeurteilung und die gemeinsame Ausgleichung von GNSS- und terrestrischen Messungen zusammenhängend ab und ist deshalb die Hauptquelle dieses Berichts.
-Das Handbuch von Möser liefert den Rahmen für die Anwendung im Ingenieurbau.
-Neuere Entwicklungen wie aktuelle Instrumente oder frei verfügbare 3D-Software sind in diesen Lehrbüchern noch nicht enthalten.
-Diese Lücke schliessen jüngere Fachartikel und Konferenzbeiträge, etwa zur integrierten 3D-Ausgleichung (Banyai, 2011), zum Einfluss der Lotabweichung (França et al., 2021) und zur Datumsfestlegung in Local-Tie-Netzen (Suurmäki et al., 2022). 
-Die Praxisbeispiele aus der Schweiz stammen vor allem aus Bachelorarbeiten (Ambrosini \& Merz, 2022; Weber, 2014) und einer Firmenpublikation (Leica Geosystems, 2016).
-Sie sind anschaulich, aber nicht wissenschaftlich begutachtet und dienen deshalb nur als Beispiele.
-Die Genauigkeitsangaben beruhen auf Herstellerdatenblättern (Leica Geosystems, o. J., 2025) und sind als Idealwerte zu verstehen. 
-Auffällig ist ein Unterschied zwischen Theorie und Praxis, weil in der Literatur klar die strenge 3D-Ausgleichung empfohlen wird, die Schweizer Praxis rechnet mit LTOP aber häufig noch getrennt nach Lage und Höhe (swisstopo, o. J.). 
-Begutachtete Arbeiten zu kombinierten GNSS-TPS-3D-Netzen in der Schweiz wurden in dieser Recherche kaum gefunden.
-Für diesen Unterschied gibt es mehrere Gründe. 
-Der wichtigste dürfte das Höhensystem sein weil offiziell gilt in der Schweiz weiterhin LN02, ein Gebrauchshöhensystem ohne Schwerekorrekturen, das sich nicht streng mit ellipsoidischen GNSS-Höhen verbinden lässt (swisstopo, 2004; Willi et al., 2024). 
-Ein neues Höhensystem ist erst ab 2028 geplant (Willi et al., 2024). 
-Zudem werden Höhen mit dem Präzisionsnivellement genauer bestimmt als mit GNSS (GeoConnexion, 2016; Leica Geosystems, 2025), und LTOP liefert den für die amtliche Vermessung geforderten Genauigkeits- und Zuverlässigkeitsnachweis (swisstopo, o. J()). 
-Eine 3D-Ausgleichung bedeutet ausserdem mehr Aufwand (Niemeier, 2008, S. 330), während der Einfluss der Lotabweichung erst bei grossen Lotabweichungen und steilen Visuren bedeutend wird (França et al., 2021). 
-Dass wenig dazu publiziert ist, heisst jedoch nicht, dass 3D nicht angewendet wird: Streng dreidimensionale Programme wie Trinet+ sind in der Praxis im Einsatz (Vasi \& Meyenberg, 2014), die Ergebnisse stehen aber meist in internen Projektberichten.
+Die Recherche stützt sich hauptsächlich auf das Lehrbuch von Niemeier (2008), das Modellbildung, Datumsfestlegung, Qualitätsbeurteilung und die gemeinsame Ausgleichung von GNSS- und terrestrischen Messungen zusammenhängend behandelt.
+Das Handbuch von Möser (2016) liefert den Rahmen für die Anwendung im Ingenieurbau.
+Ergänzt werden diese Lehrbücher durch Fachartikel zur integrierten 3D-Ausgleichung (Banyai, 2011), zum Einfluss der Lotabweichung (França et al., 2021) und zur Datumsfestlegung in Local-Tie-Netzen (Suurmäki et al., 2022).
+Die Praxisbeispiele aus der Schweiz stammen aus Bachelorarbeiten (Ambrosini \& Merz, 2022; Weber, 2014) und einer Firmenpublikation (Leica Geosystems, 2016). Sie sind nicht wissenschaftlich begutachtet und dienen nur als Beispiele.
+Begutachtete Arbeiten zu kombinierten GNSS-TPS-3D-Netzen in der Schweiz wurden in dieser Recherche keine gefunden.
+Die starke Abstützung auf eine einzige Hauptquelle ist eine Einschränkung dieser Recherche. \bigskip
+
+Methodisch empfiehlt die Literatur klar die strenge 3D-Ausgleichung, die Schweizer Praxis rechnet mit LTOP aber häufig noch getrennt nach Lage und Höhe (swisstopo, o. J.).
+Die Gründe dafür sind vor allem praktischer Natur: LTOP ist etabliert und liefert den für die amtliche Vermessung geforderten Genauigkeits- und Zuverlässigkeitsnachweis (swisstopo, o. J.). Eine 3D-Ausgleichung bedeutet zudem mehr Modellierungsaufwand, etwa für Lotabweichung und Geoid (Niemeier, 2008, S. 330).
+Das Gebrauchshöhensystem LN02, das in der Schweiz bis zur Einführung eines neuen Höhensystems ab 2028 gilt (swisstopo, 2004; Willi et al., 2024), ist dagegen kein Argument gegen eine 3D-Ausgleichung. Es verlangt lediglich, die ausgeglichenen ellipsoidischen Höhen am Schluss über das Geoidmodell und die Höhentransformation von swisstopo in Gebrauchshöhen zu überführen.
+Auch die höhere Genauigkeit des Präzisionsnivellements gegenüber GNSS (GeoConnexion, 2016; Leica Geosystems, 2025) spricht nicht gegen 3D. Nivellierte Höhenunterschiede können als eigene Beobachtungsgruppe mit entsprechender Gewichtung in die 3D-Ausgleichung eingeführt werden (Banyai, 2011). Gerade die gemeinsame Ausgleichung unterschiedlich genauer Beobachtungen ist eine Stärke des integrierten Ansatzes (vgl. Abschnitt \ref{sec:Ausgleichung im Gauss-Markov-Modell}).
+Streng dreidimensionale Programme wie Trinet+ sind in der Praxis im Einsatz (Vasi \& Meyenberg, 2014), die Ergebnisse stehen aber meist in internen Projektberichten. \bigskip
+
+Für das Netz Schwanderbärgli wurde trotzdem eine 2.5D-Ausgleichung mit LTOP gewählt (vgl. Kapitel \ref{sec:auswertung netz schwanderbärgli optimiert v1.1}).
+Ausschlaggebend ist nicht die Methode an sich, sondern die Vergleichbarkeit mit den bisherigen Epochen, die ebenfalls in 2.5D ausgewertet wurden. Ein Methodenwechsel könnte scheinbare Bewegungen erzeugen, die nicht vom Hang stammen.
+Aus Sicht der Literatur wäre das Netz jedoch ein typischer Anwendungsfall für eine 3D-Ausgleichung: Es verbindet langstatische GNSS-Messungen mit langen, steilen Tachymetervisuren über rund 570~m Höhenunterschied, bei denen Lotabweichung und Refraktion im 3D-Modell streng berücksichtigt werden können.
+Wir empfehlen deshalb, eine Epoche zusätzlich streng in 3D auszugleichen und mit der 2.5D-Lösung zu vergleichen. Zeigen sich keine signifikanten Unterschiede, kann die Messreihe ohne Bruch auf eine 3D-Auswertung umgestellt werden.

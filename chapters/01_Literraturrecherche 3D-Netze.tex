@@ -2,10 +2,10 @@
 \label{sec:literaturrecherche 3D-Netze}
 
 \subsection{Was ist ein 3D-Netz?}
-Ein 3D-Netz bestimmt Lage und Höhe aller Netzpunkte in einer gemeinsamen Ausgleichung (Niemeier, 2008, S. 128, 247–248).
-Das Global Navigation Satellite System (GNSS) liefert dabei 3D-Koordinaten oder Basislinien im geozentrischen System WGS84 (Niemeier, 2008, S. 330), das Tachymeter (TPS) liefert Horizontalrichtungen, Zenitwinkel und Schrägdistanzen, die auf die lokale Lotrichtung bezogen sind (Banyai, 2011; França et al., 2021).
+Ein 3D-Netz bestimmt Lage und Höhe aller Netzpunkte in einer gemeinsamen Ausgleichung (Niemeier, 2008, S.~128, 247–248).
+Das Global Navigation Satellite System (GNSS) liefert dabei 3D-Koordinaten oder Basislinien im geozentrischen System WGS84 (Niemeier, 2008, S.~330), das Tachymeter (TPS) liefert Horizontalrichtungen, Zenitwinkel und Schrägdistanzen, die auf die lokale Lotrichtung bezogen sind (Banyai, 2011; França et al., 2021).
 Die Trennung in Lagenetz (2D) und Höhennetz (1D), wie sie das Programm LTOP verwendet (swisstopo, o.~J.) und wie sie auch in diesem Bericht angewendet wird (vgl. Kapitel \ref{sec:auswertung netz schwanderbärgli optimiert v1.1}), entfällt damit.
-Niemeier (2008, S. 128) nennt zwei Wege, die Messungen mit dem Koordinatensystem in Einklang zu bringen: Reduktion auf ein Abbildungssystem (z.~B. LV95, UTM) oder Formulierung der Beobachtungsgleichungen direkt in einem räumlichen System.
+Niemeier (2008, S.~128) nennt zwei Wege, die Messungen mit dem Koordinatensystem in Einklang zu bringen: Reduktion auf ein Abbildungssystem (z.~B. LV95, UTM) oder Formulierung der Beobachtungsgleichungen direkt in einem räumlichen System.
 Für die Kombination von GNSS mit terrestrischen Messungen ist das globale kartesische System gebräuchlich. \bigskip
 
 Dieses Kapitel untersucht, was eine 3D-Ausgleichung für ein Netz wie das Schwanderbärgli bedeuten würde, das GNSS- und TPS-Messungen über einen Höhenunterschied von rund 570~m kombiniert.
@@ -13,7 +13,7 @@ Dazu werden Messgrössen, Modellbildung und Ausgleichung zusammengefasst und jew
 
 \subsection{Messgrössen des 3D-Netzes}
 \label{sec:Messgrössen des 3D-Netzes}
-In einem 3D-Netz tragen GNSS- und TPS-Beobachtungen gemeinsam zur Netzgeometrie bei, aber mit unterschiedlichen Stärken (Niemeier, 2008, S. 232, 247–248).
+In einem 3D-Netz tragen GNSS- und TPS-Beobachtungen gemeinsam zur Netzgeometrie bei, aber mit unterschiedlichen Stärken (Niemeier, 2008, S.~232, 247–248).
 Richtungs- und Distanzmessungen bestimmen die innere Geometrie mit hoher relativer Genauigkeit, die Distanzen legen zudem den Massstab des Netzes fest.
 GNSS-Basislinien tragen mit geringerer relativer Genauigkeit ebenfalls zur inneren Geometrie und zum Massstab bei. Zusätzlich legen GNSS-Messungen die Orientierung und, über die Anschlusskoordinaten, die Lagerung des Netzes fest.
 Im Tunnelbau wird zum Beispiel ein GNSS-gestütztes Portalnetz mit Tachymetermessungen in den Berg übertragen (Leica Geosystems, 2016; Weber, 2014).
@@ -36,15 +36,15 @@ Die Tabelle \ref{tab:messgrössen} zeigt die Messgrössen mit typischen Herstell
     \label{tab:messgrössen}
 \end{table}
 
-GNSS-Auswerteprogramme liefern 3D-Koordinaten oder Basislinien im WGS84, die meist schon als Näherungswerte für die Netzausgleichung taugen (Niemeier, 2008, S. 330).
-Niemeier (2008, S. 249, 365) empfiehlt, die von der Software gelieferten voll besetzten Kofaktormatrizen in das stochastische Modell zu übernehmen, statt sie durch Diagonalmatrizen zu ersetzen. So wird auch die geringere Genauigkeit der GNSS-Höhenkomponente streng berücksichtigt.
+GNSS-Auswerteprogramme liefern 3D-Koordinaten oder Basislinien im WGS84, die meist schon als Näherungswerte für die Netzausgleichung taugen (Niemeier, 2008, S.~330).
+Niemeier (2008, S.~249, 365) empfiehlt, die von der Software gelieferten voll besetzten Kofaktormatrizen in das stochastische Modell zu übernehmen, statt sie durch Diagonalmatrizen zu ersetzen. So wird auch die geringere Genauigkeit der GNSS-Höhenkomponente streng berücksichtigt.
 In der vorliegenden 2.5D-Auswertung mit LTOP wurde dies nicht umgesetzt: Die GNSS-Koordinaten wurden als unkorrelierte Beobachtungen mit pauschalen Standardabweichungen von 5~mm in der Lage und 7~mm in der Höhe eingeführt (vgl. Abschnitt \ref{sec:robuste netzlagerung}).
 Die Herstellerangaben gelten zudem nur für Idealbedingungen. Im Netz kommen Zentrierfehler, Refraktion und Lotabweichung hinzu, die im funktionalen und stochastischen Modell berücksichtigt werden müssen (vgl. Abschnitt \ref{sec:Bezugssysteme und Modellbildung}).
 
 \subsection{Bezugssysteme und Modellbildung}
 \label{sec:Bezugssysteme und Modellbildung}
 GNSS bezieht sich auf das geozentrische, ellipsoidische Bezugssystem (WGS84/ETRS89), das Tachymeter auf das lokale astronomische System, das durch die Lotrichtung am Standpunkt festgelegt ist. Ein 3D-Netz muss diese beiden Bezugssysteme streng verbinden.
-Als gemeinsames System eignet sich das geozentrisch-kartesische System (X, Y, Z), in dem die terrestrischen Beobachtungsgleichungen nach den Formeln der «Dreidimensionalen Geodäsie» aufgestellt werden (Wolf, 1963, zitiert nach Niemeier, 2008, S. 247).
+Als gemeinsames System eignet sich das geozentrisch-kartesische System (X, Y, Z), in dem die terrestrischen Beobachtungsgleichungen nach den Formeln der «Dreidimensionalen Geodäsie» aufgestellt werden (Wolf, 1963, zitiert nach Niemeier, 2008, S.~247).
 Banyai (2011) zeigt diesen Ansatz für eine integrierte Ausgleichung von GNSS-Basislinien, Tachymeter- und Nivellementmessungen.
 Ein Koordinatenunterschied im globalen System wird mit der Rotationsmatrix \(R(\Phi, \Lambda)\) in das lokale Horizontsystem \((n, e, u)\) gedreht. Daraus folgen Schrägdistanz und Zenitwinkel.
 \[
@@ -53,9 +53,13 @@ Ein Koordinatenunterschied im globalen System wird mit der Rotationsmatrix \(R(\
 
 Das Tachymeter wird nach der Lotrichtung horizontiert, GNSS bezieht sich auf die Ellipsoidnormale. Der Winkel zwischen beiden ist die Lotabweichung mit den Komponenten \(\xi\) (Nord-Süd) und \(\eta\) (Ost-West); astronomische und ellipsoidische Koordinaten hängen über \(\Phi = \varphi + \xi\) und \(\Lambda = \lambda + \eta / \cos\varphi\) zusammen.
 Wird sie vernachlässigt, entsteht ein systematischer Fehler. Wie gross er werden kann, zeigt ein Beispiel aus Brasilien: Bei einer Lotabweichung von $28{,}4^{\prime\prime}$ ergaben sich Lagefehler bis 45~ppm, also etwa 45~mm auf 1~km (França et al., 2021).
-Im Gebirge sind grosse Lotabweichungen zu erwarten (Suurmäki et al., 2022), für das Schwanderbärgli am Südhang des Brienzer Rothorns ist der Effekt deshalb nicht von vornherein vernachlässigbar.
-Für die Schweiz stellt swisstopo neben dem Geoidmodell CHGeo2004 auch Grundlagen zur Berechnung von Lotabweichungen bereit (swisstopo, 2004). Die Werte für die Netzpunkte könnten so bestimmt und in einer 3D-Ausgleichung als Beobachtungen eingeführt werden.
-Banyai (2011) gewichtet solche Lotabweichungs-Beobachtungen mit einer Standardabweichung von $1^{\prime\prime}$. Ob dieser Wert passt, hängt von der Genauigkeit des verwendeten Modells ab; astrogeodätisch bestimmte Lotabweichungen erreichen etwa $0{,}2^{\prime\prime}$ (Suurmäki et al., 2022). \bigskip
+In der Schweiz kann die Lotabweichung bis zu rund $1^{\prime}$ betragen (swisstopo, 2023).
+Im nahen Berner Oberland wurden astrogeodätisch Komponenten von über $20^{\prime\prime}$ gemessen, etwa auf der Grossen Scheidegg ($\xi = 22{,}2^{\prime\prime}$, $\eta = -11{,}5^{\prime\prime}$).
+Für das Schwanderbärgli selbst liegt mit der Station auf dem Gipfel des Brienzer Rothorns ein Messwert in unmittelbarer Nähe vor: $\xi = 3{,}9^{\prime\prime}$ und $\eta = -2{,}2^{\prime\prime}$, also ein Betrag von rund $4{,}5^{\prime\prime}$ (swisstopo, 2023).
+Das ist deutlich weniger als im Beispiel aus Brasilien. Liegt diese Abweichung in Visurrichtung, verfälscht sie den Zenitwinkel um denselben Betrag, was auf 1~km Horizontaldistanz bereits rund 2~cm Höhenfehler in der trigonometrischen Höhenübertragung ergibt.
+Da die Lotabweichung im Gebirge kleinräumig variiert und am Hang andere Werte annehmen kann als auf dem Gipfel, ist der Effekt für das Schwanderbärgli nicht von vornherein vernachlässigbar.
+Neben dem Geoidmodell CHGeo2004 (swisstopo, 2004) stellt swisstopo die gemessenen Lotabweichungen als Datensatz bereit (swisstopo, 2023). Die Werte für die Netzpunkte könnten so bestimmt und in einer 3D-Ausgleichung als Beobachtungen eingeführt werden.
+Banyai (2011) gewichtet solche Lotabweichungs-Beobachtungen mit einer Standardabweichung von $1^{\prime\prime}$. Moderne digitale Zenitkameras messen Lotabweichungen auf rund $0{,}1^{\prime\prime}$ genau (swisstopo, 2023). Für gemessene Werte ist $1^{\prime\prime}$ damit eine vorsichtige Annahme, für zwischen Messstationen interpolierte Werte im Gebirge dagegen eher realistisch. \bigskip
 
 Die Krümmung des Zielstrahls verfälscht vor allem die Zenitwinkel und damit die trigonometrischen Höhen.
 Üblich ist ein Refraktionskoeffizient k (Standardwert 0,13), der bei langen Visuren auch als Unbekannte geschätzt werden kann.
@@ -65,13 +69,13 @@ In der vorliegenden Auswertung wurde der Refraktionskoeffizient ebenfalls mitges
 Bei den Höhen liefert GNSS ellipsoidische Höhen h, die Praxis braucht Gebrauchshöhen.
 Die Verbindung läuft über die Geoidundulation N mit $H = h - N$, in der Schweiz über das Geoidmodell CHGeo2004 (swisstopo, 2004).
 LTOP rechnet Lage und Höhe getrennt (2D+1D) und ist damit keine strenge 3D-Ausgleichung (swisstopo, o.~J.).
-Für die Kombination von GNSS- und terrestrischen Messungen empfiehlt Niemeier (2008, S. 247–249) hingegen die strenge gemeinsame Ausgleichung in einem räumlichen System.
+Für die Kombination von GNSS- und terrestrischen Messungen empfiehlt Niemeier (2008, S.~247–249) hingegen die strenge gemeinsame Ausgleichung in einem räumlichen System.
 
 \subsection{Ausgleichung im Gauss-Markov-Modell}
 \label{sec:Ausgleichung im Gauss-Markov-Modell}
 
 Ausgeglichen wird nach der Methode der kleinsten Quadrate im Gauss-Markov-Modell: Unbekannte sind die 3D-Koordinaten aller Punkte plus Zusatzparameter (Orientierungen, Massstab, Refraktion, Transformationsparameter).
-Das funktionale Modell verknüpft Beobachtungen und Unbekannte, das stochastische Modell beschreibt deren Genauigkeit (Niemeier, 2008, Kap. 4):
+Das funktionale Modell verknüpft Beobachtungen und Unbekannte, das stochastische Modell beschreibt deren Genauigkeit (Niemeier, 2008, Kap.~4):
 \[
 \begin{aligned}
 \mathbf{l} + \mathbf{v} &= \mathbf{A}\,\hat{\mathbf{x}}, &
@@ -85,31 +89,31 @@ Das funktionale Modell verknüpft Beobachtungen und Unbekannte, das stochastisch
 Die Beobachtungsgleichungen eines 3D-Netzes sind nichtlinear und müssen daher um Näherungswerte der Unbekannten linearisiert werden.
 Für terrestrische 3D-Netze ist eine direkte dreidimensionale Näherungsberechnung numerisch instabil.
 Stabil ist hingegen die getrennte Bestimmung von Lage und Höhe, an die sich die gemeinsame 3D-Ausgleichung mit Raumstrecken und Zenitwinkeln anschliesst.
-GNSS-Koordinaten liefern dagegen in der Regel bereits direkt brauchbare Näherungswerte (Niemeier, 2008, S. 330 f.). \bigskip
+GNSS-Koordinaten liefern dagegen in der Regel bereits direkt brauchbare Näherungswerte (Niemeier, 2008, S.~330 f.). \bigskip
 
 Neben den Näherungswerten ist der Datumsdefekt zu berücksichtigen. Die Messungen legen lediglich die innere Geometrie des Netzes fest, nicht aber dessen Lagerung im Koordinatensystem.
-Ein 3D-Netz weist einen Datumsdefekt von maximal $d = 7$ auf, der sich aus drei Translationen, drei Rotationen und dem Massstab zusammensetzt (Niemeier, 2008, S. 232, Tab. 7.1).
-Für die strenge gemeinsame Ausgleichung von GNSS- und TPS-Beobachtungen empfiehlt Niemeier (2008, S. 247–249) ein datumsfreies Konzept: Für jede Beobachtungsgruppe werden eigene Zusatzparameter eingeführt, je GNSS-Session drei Translationen, je Gruppe von Zenitwinkeln, Azimuten und GNSS-Daten eigene Rotationen sowie je Instrument ein Massstab.
+Ein 3D-Netz weist einen Datumsdefekt von maximal $d = 7$ auf, der sich aus drei Translationen, drei Rotationen und dem Massstab zusammensetzt (Niemeier, 2008, S.~232, Tab.~7.1).
+Für die strenge gemeinsame Ausgleichung von GNSS- und TPS-Beobachtungen empfiehlt Niemeier (2008, S.~247–249) ein datumsfreies Konzept: Für jede Beobachtungsgruppe werden eigene Zusatzparameter eingeführt, je GNSS-Session drei Translationen, je Gruppe von Zenitwinkeln, Azimuten und GNSS-Daten eigene Rotationen sowie je Instrument ein Massstab.
 Das Netz wird dann als freies Netz mit dem maximalen Defekt $d = 7$ ausgeglichen, sodass die innere Netzqualität ohne Zwang durch Anschlusspunkte beurteilt werden kann.
 Soll GNSS oder ein EDM den verbindlichen Netzmassstab liefern, wird für diese Gruppe auf den Massstabsparameter verzichtet.
-Für die eigentliche Datumsfestlegung nennt Niemeier (2008, Kap. 7.3) unter anderem die weiche Lagerung, bei der die Anschlusspunkte als Beobachtungen mit zugehöriger Genauigkeit eingeführt werden, und die gezwängte Lagerung, bei der sie fest gehalten werden. Beide verändern die innere Geometrie des Netzes.
-Diese beiden Varianten wurden auch in der vorliegenden Arbeit gerechnet (vgl. Abschnitte \ref{sec:weiche lagerung} und \ref{sec:gezwängter ausgleich}); weitere Möglichkeiten wie die zwangsfreie Lagerung oder die Teilspurminimierung können in Niemeier (2008, Kap. 7.3) nachgelesen werden. \bigskip
+Für die eigentliche Datumsfestlegung nennt Niemeier (2008, Kap.~7.3) unter anderem die weiche Lagerung, bei der die Anschlusspunkte als Beobachtungen mit zugehöriger Genauigkeit eingeführt werden, und die gezwängte Lagerung, bei der sie fest gehalten werden. Beide verändern die innere Geometrie des Netzes.
+Diese beiden Varianten wurden auch in der vorliegenden Arbeit gerechnet (vgl. Abschnitte \ref{sec:weiche lagerung} und \ref{sec:gezwängter ausgleich}); weitere Möglichkeiten wie die zwangsfreie Lagerung oder die Teilspurminimierung können in Niemeier (2008, Kap.~7.3) nachgelesen werden. \bigskip
 
-Wird GNSS in ein bestehendes Netz integriert, setzt Niemeier (2008, S. 363–365) je GNSS-Datensatz eine differenzielle 7-Parameter-Helmert-Transformation an. Im Ceneri-Portalnetz ergab sich so aus der GNSS-Transformation ins LV03 ein Massstabsfaktor von $-14\,\mathrm{ppm}$ (Weber, 2014).
-Im stochastischen Modell erhält jede Beobachtungsgruppe, also Richtungen, Strecken, Zenitwinkel und GNSS-Beobachtungen, einen eigenen Varianzfaktor, der mittels Varianzkomponentenschätzung aus den Daten selbst bestimmt wird (Niemeier, 2008, S. 249, Kap. 9.3).
+Wird GNSS in ein bestehendes Netz integriert, setzt Niemeier (2008, S.~363–365) je GNSS-Datensatz eine differenzielle 7-Parameter-Helmert-Transformation an. Im Ceneri-Portalnetz ergab sich so aus der GNSS-Transformation ins LV03 ein Massstabsfaktor von $-14\,\mathrm{ppm}$ (Weber, 2014).
+Im stochastischen Modell erhält jede Beobachtungsgruppe, also Richtungen, Strecken, Zenitwinkel und GNSS-Beobachtungen, einen eigenen Varianzfaktor, der mittels Varianzkomponentenschätzung aus den Daten selbst bestimmt wird (Niemeier, 2008, S.~249, Kap.~9.3).
 LTOP bietet dafür den Vergleich der empirischen und theoretischen Standardabweichungen je Beobachtungsgruppe, mit dem in Kapitel \ref{sec:auswertung netz schwanderbärgli optimiert v1.1} das stochastische Modell beurteilt wird.
 
 \subsection{Genauigkeit und Zuverlässigkeit}
 \label{sec:Genauigkeit und Zuverlässigkeit}
-Genauigkeit und Zuverlässigkeit werden im 3D-Netz mit denselben Kenngrössen beurteilt wie in der 2.5D-Auswertung in Kapitel \ref{sec:auswertung netz schwanderbärgli optimiert v1.1} (Niemeier, 2008, Kap. 8).
+Genauigkeit und Zuverlässigkeit werden im 3D-Netz mit denselben Kenngrössen beurteilt wie in der 2.5D-Auswertung in Kapitel \ref{sec:auswertung netz schwanderbärgli optimiert v1.1} (Niemeier, 2008, Kap.~8).
 Der wesentliche Unterschied liegt in der Punktgenauigkeit: Sie wird nicht mehr durch Ellipsen in der Lage und eine separate Höhengenauigkeit beschrieben, sondern durch ein Ellipsoid je Punkt, das sich aus der $3 \times 3$-Teilmatrix von $\Sigma_{xx}$ ergibt.
-Das Standard- oder Fehlerellipsoid bildet die einfache Standardabweichung ab. Das Konfidenzellipsoid ist um das Quantil der $\chi^2$-Verteilung vergrössert und enthält die wahre Punktlage mit einer gewählten Wahrscheinlichkeit, zum Beispiel 95~\%. Die Konfidenzellipse ist das zweidimensionale Gegenstück in der Lage (Niemeier, 2008, S. 274–286). \bigskip
+Das Standard- oder Fehlerellipsoid bildet die einfache Standardabweichung ab. Das Konfidenzellipsoid ist um das Quantil der $\chi^2$-Verteilung vergrössert und enthält die wahre Punktlage mit einer gewählten Wahrscheinlichkeit, zum Beispiel 95~\%. Die Konfidenzellipse ist das zweidimensionale Gegenstück in der Lage (Niemeier, 2008, S.~274–286). \bigskip
 
-Für die Zuverlässigkeit wird jede Beobachtung über ihre normierte Verbesserung $w_i = v_i / \sigma_{v_i}$ auf grobe Fehler getestet. Bei einem Signifikanzniveau von $\alpha_0 = 0{,}1\,\%$ liegt der Grenzwert bei rund 3,29 (Niemeier, 2008, S. 293–294). Da ein grober Fehler auch die Verbesserungen benachbarter Beobachtungen verfälscht, wird jeweils nur die Beobachtung mit dem grössten $w_i$ eliminiert und neu ausgeglichen (Niemeier, 2008, S. 222).
-Der Redundanzanteil $r_i$ zeigt, wie gut eine Beobachtung kontrolliert ist; Werte unter 0,2 sollten vermieden werden (Niemeier, 2008, S. 295).
-Die äussere Zuverlässigkeit beschreibt, wie stark ein gerade nicht mehr aufdeckbarer Fehler die Koordinaten verfälscht (Niemeier, 2008, S. 304 f.); sie wird in Abschnitt \ref{sec:zuverlaessigkeit} für die Variante V1.1 ausgewertet.
-Neu im 3D-Netz ist einzig, dass GNSS-Basislinien als ganzer 3D-Vektor getestet werden (Niemeier, 2008, Kap. 8.3).
-Da diese Masse nur von der Netzkonfiguration und den angenommenen Genauigkeiten abhängen, lassen sie sich bereits in der Planung simulieren und zur Optimierung des Netzes nutzen (Niemeier, 2008, Kap. 9.5).
+Für die Zuverlässigkeit wird jede Beobachtung über ihre normierte Verbesserung $w_i = v_i / \sigma_{v_i}$ auf grobe Fehler getestet. Bei einem Signifikanzniveau von $\alpha_0 = 0{,}1\,\%$ liegt der Grenzwert bei rund 3,29 (Niemeier, 2008, S.~293–294). Da ein grober Fehler auch die Verbesserungen benachbarter Beobachtungen verfälscht, wird jeweils nur die Beobachtung mit dem grössten $w_i$ eliminiert und neu ausgeglichen (Niemeier, 2008, S.~222).
+Der Redundanzanteil $r_i$ zeigt, wie gut eine Beobachtung kontrolliert ist; Werte unter 0,2 sollten vermieden werden (Niemeier, 2008, S.~295).
+Die äussere Zuverlässigkeit beschreibt, wie stark ein gerade nicht mehr aufdeckbarer Fehler die Koordinaten verfälscht (Niemeier, 2008, S.~304 f.); sie wird in Abschnitt \ref{sec:zuverlaessigkeit} für die Variante V1.1 ausgewertet.
+Neu im 3D-Netz ist einzig, dass GNSS-Basislinien als ganzer 3D-Vektor getestet werden (Niemeier, 2008, Kap.~8.3).
+Da diese Masse nur von der Netzkonfiguration und den angenommenen Genauigkeiten abhängen, lassen sie sich bereits in der Planung simulieren und zur Optimierung des Netzes nutzen (Niemeier, 2008, Kap.~9.5).
 
 \subsection{Fazit zur Machbarkeit von 3D-Netzen}
 \label{sec:Fazit zur Literaturrecherche}
@@ -121,8 +125,8 @@ Die Praxisbeispiele aus der Schweiz stammen aus Bachelorarbeiten (Ambrosini \& M
 Begutachtete Arbeiten zu kombinierten GNSS-TPS-3D-Netzen in der Schweiz wurden in dieser Recherche keine gefunden.
 Die starke Abstützung auf eine einzige Hauptquelle ist eine Einschränkung dieser Recherche. \bigskip
 
-Methodisch empfiehlt die Literatur klar die strenge 3D-Ausgleichung, die Schweizer Praxis rechnet mit LTOP aber häufig noch getrennt nach Lage und Höhe (swisstopo, o. J.).
-Die Gründe dafür sind vor allem praktischer Natur: LTOP ist etabliert und liefert den für die amtliche Vermessung geforderten Genauigkeits- und Zuverlässigkeitsnachweis (swisstopo, o. J.). Eine 3D-Ausgleichung bedeutet zudem mehr Modellierungsaufwand, etwa für Lotabweichung und Geoid (Niemeier, 2008, S. 330).
+Methodisch empfiehlt die Literatur klar die strenge 3D-Ausgleichung, die Schweizer Praxis rechnet mit LTOP aber häufig noch getrennt nach Lage und Höhe (swisstopo, o.~J.).
+Die Gründe dafür sind vor allem praktischer Natur: LTOP ist etabliert und liefert den für die amtliche Vermessung geforderten Genauigkeits- und Zuverlässigkeitsnachweis (swisstopo, o.~J.). Eine 3D-Ausgleichung bedeutet zudem mehr Modellierungsaufwand, etwa für Lotabweichung und Geoid (Niemeier, 2008, S.~330).
 Das Gebrauchshöhensystem LN02, welches in der Schweiz bis zur Einführung eines neuen Höhensystems ab 2028 gilt (swisstopo, 2004; Willi et al., 2024), ist dagegen kein Argument gegen eine 3D-Ausgleichung. Es verlangt lediglich, die ausgeglichenen ellipsoidischen Höhen am Schluss über das Geoidmodell und die Höhentransformation von swisstopo in Gebrauchshöhen zu überführen.
 Auch die höhere Genauigkeit des Präzisionsnivellements gegenüber GNSS (GeoConnexion, 2016; Leica Geosystems, 2025) spricht nicht gegen 3D. Nivellierte Höhenunterschiede können als eigene Beobachtungsgruppe mit entsprechender Gewichtung in die 3D-Ausgleichung eingeführt werden (Banyai, 2011). Gerade die gemeinsame Ausgleichung unterschiedlich genauer Beobachtungen ist eine Stärke des integrierten Ansatzes (vgl. Abschnitt \ref{sec:Ausgleichung im Gauss-Markov-Modell}).
 Streng dreidimensionale Programme wie Trinet+ sind in der Praxis im Einsatz (Vasi \& Meyenberg, 2014), die Ergebnisse stehen aber meist in internen Projektberichten. \bigskip
